@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Expense Tracker</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>Expense Tracker</h1>
+            <p class="subtitle">Welcome ! Please login.</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="name">Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your Name"
+                        required>
+                </div>
+                <div class="input-group">
+                    <label for="pin">PIN</label>
+                    <input
+                        type="password"
+                        id="pin"
+                        placeholder="Enter your PIN"
+                        inputmode="numeric"
+                        required>
+                </div>
+                <button type="submit">Login</button>
+                <p id="message"></p>
+            </form>
+            <p class="register">
+                Don't have a account?
+                <a href="register.html">Create Account</a>
+            </p>
+        </div>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

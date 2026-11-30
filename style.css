@@ -1,0 +1,469 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    padding: 24px;
+    line-height: 1.5;
+}
+
+.navbar,
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Navbar & Hamburger Menu */
+.navbar {
+    background-color: #172554;
+    color: #ffffff;
+    padding: 16px 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 14px rgba(23, 37, 84, 0.15);
+}
+
+.nav-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-brand {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.user-greeting {
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.menu-btn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.menu-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.nav-menu {
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.nav-menu.open {
+    display: flex;
+}
+
+.nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+#logoutBtn {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+}
+
+#logoutBtn:hover {
+    background: rgba(239, 68, 68, 0.35);
+    color: #ffffff;
+}
+
+/* Dashboard Cards */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 20px 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #172554;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.income-card {
+    border-top-color: #16a34a;
+}
+
+.expense-card {
+    border-top-color: #dc2626;
+}
+
+.borrowed-card {
+    border-top-color: #d97706;
+}
+
+.lended-card {
+    border-top-color: #7c3aed;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card h2 {
+    font-size: 26px;
+    color: #0f172a;
+}
+
+/* Shared Section Card Style */
+.checklist-section,
+.transaction-section,
+.history-section {
+    background-color: #ffffff;
+    padding: 24px;
+    margin-top: 24px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.checklist-section {
+    margin-top: 0;
+}
+
+.checklist-section h2,
+.transaction-section h2,
+.history-section h2 {
+    color: #172554;
+    font-size: 19px;
+}
+
+/* Daily Checklist */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checklist-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#checklistCount {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background-color: #f1f5f9;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+#resetChecklistBtn {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#resetChecklistBtn:hover {
+    background-color: #e2e8f0;
+}
+
+#checklist-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#addTaskBtn {
+    background-color: #172554;
+    color: #ffffff;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#addTaskBtn:hover {
+    background-color: #2563eb;
+}
+
+#checklist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.checklist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    gap: 12px;
+}
+
+.checklist-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.checklist-label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #172554;
+    cursor: pointer;
+}
+
+.checklist-label span.done {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.delete-task-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.delete-task-btn:hover {
+    color: #dc2626;
+    background-color: #fee2e2;
+}
+
+
+.transaction-section h2,
+.history-section h2 {
+    margin-bottom: 18px;
+}
+
+#transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f8fafc;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #2563eb;
+}
+
+#transaction-form button {
+    background-color: #172554;
+    color: #ffffff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#transaction-form button:hover {
+    background-color: #2563eb;
+}
+
+/* Transaction History */
+#transaction-list {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 14px;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-item:hover {
+    background-color: #f8fafc;
+}
+
+.transaction-item h4 {
+    font-size: 15px;
+    margin-bottom: 3px;
+    color: #0f172a;
+}
+
+.transaction-item p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.income-amount {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.expense-amount {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.borrowed-amount {
+    color: #d97706;
+    font-weight: 700;
+}
+
+.lended-amount {
+    color: #7c3aed;
+    font-weight: 700;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.pagination button {
+    background-color: #172554;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.pagination button:hover:not(:disabled) {
+    background-color: #2563eb;
+}
+
+.pagination button:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 14px;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    #checklist-form {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Checklist - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-top">
+        <a href="index.html" class="nav-brand">Expense Tracker</a>
+        <div class="nav-right">
+            <span class="user-greeting">Hi, <strong id="userName"></strong></span>
+            <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu">&#9776;</button>
+        </div>
+    </div>
+
+    <div id="navMenu" class="nav-menu">
+        <a href="index.html" class="nav-link">Expense Tracker</a>
+        <a href="checklist.html" class="nav-link active">Daily Checklist</a>
+        <button id="logoutBtn" type="button">Logout</button>
+    </div>
+</nav>
+
+<main>
+    <section class="checklist-section">
+        <div class="section-header">
+            <h2>Daily Checklist</h2>
+            <div class="checklist-actions">
+                <span id="checklistCount">0 / 0 done</span>
+                <button id="resetChecklistBtn" type="button">Reset</button>
+            </div>
+        </div>
+
+        <form id="checklist-form">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Add a daily task (e.g. Log lunch expense, Check wallet)"
+                required
+            >
+            <button type="submit" id="addTaskBtn">Add Task</button>
+        </form>
+
+        <div id="checklist-list"></div>
+    </section>
+</main>
+
+<script src="style.js"></script>
+</body>
+</html>
+
